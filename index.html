@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sabores da Banda — Hambúrguer & Frango Grelhado</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --black: #060608;
+      --dark: #0e0e12;
+      --dark2: #16161c;
+      --white: #F5F0E8;
+      --grey: #7a7570;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    .cursor { position: fixed; width: 8px; height: 8px; background: var(--gold); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .2s, height .2s; }
+    .cursor-ring { position: fixed; width: 32px; height: 32px; border: 1px solid rgba(201,168,76,.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: transform .1s ease-out, width .2s, height .2s; }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 28px 64px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(6,6,8,.98), transparent);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 2px;
+      text-decoration: none;
+    }
+
+    .nav-brand em {
+      color: var(--gold);
+      font-style: italic;
+    }
+
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-size: 11px; font-weight: 400; color: var(--grey);
+      text-decoration: none; text-transform: uppercase; letter-spacing: 2.5px;
+      transition: color .3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: var(--gold); color: var(--black);
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 2px;
+      padding: 12px 28px; border: none; cursor: none;
+      text-decoration: none; display: inline-block;
+      transition: opacity .3s;
+    }
+    .nav-cta:hover { opacity: .85; }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(6,6,8,.7) 0%, rgba(6,6,8,.2) 40%, rgba(6,6,8,.85) 100%),
+                  linear-gradient(to right, rgba(6,6,8,.8) 0%, transparent 60%);
+      z-index: 1;
+    }
+
+    .hero-visual {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center 40%;
+      z-index: 0;
+    }
+
+    .hero-plate {
+      position: absolute;
+      right: 8%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 520px; height: 520px;
+      z-index: 1;
+      background-image: url('https://images.unsplash.com/photo-1572802419224-296b0aeee0d9?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0.6;
+      border-radius: 50%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .bokeh {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,180,60,.15), transparent);
+      filter: blur(20px);
+    }
+    .b1 { width: 200px; height: 200px; top: 20%; right: 5%; }
+    .b2 { width: 150px; height: 150px; top: 60%; right: 25%; }
+    .b3 { width: 100px; height: 100px; top: 30%; right: 35%; }
+
+    .hero-content {
+      position: relative; z-index: 2;
+      padding: 0 64px 100px;
+      max-width: 660px;
+    }
+
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 28px;
+      opacity: 0; animation: fadeUp .8s ease forwards .2s;
+    }
+    .eyebrow-line { width: 36px; height: 1px; background: var(--gold); }
+    .eyebrow-text {
+      font-size: 11px; font-weight: 400; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 4px;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(60px, 7vw, 96px);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--white);
+      margin-bottom: 24px;
+      opacity: 0; animation: fadeUp .8s ease forwards .4s;
+    }
+    .hero-title strong { font-weight: 700; color: var(--gold); display: block; font-style: italic; }
+
+    .hero-sub {
+      font-size: 16px; font-weight: 300; color: var(--grey);
+      line-height: 1.8; max-width: 420px;
+      margin-bottom: 48px;
+      opacity: 0; animation: fadeUp .8s ease forwards .6s;
+    }
+
+    .hero-actions {
+      display: flex; align-items: center; gap: 28px;
+      opacity: 0; animation: fadeUp .8s ease forwards .8s;
+    }
+
+    .btn-reserve {
+      background: var(--gold); color: var(--black);
+      font-size: 12px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 2px;
+      padding: 18px 44px; border: none; cursor: none;
+      text-decoration: none; display: inline-block;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn-reserve:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,.25); }
+
+    .btn-menu {
+      font-size: 12px; color: var(--grey);
+      text-decoration: none; text-transform: uppercase;
+      letter-spacing: 2px; display: flex; align-items: center; gap: 8px;
+      transition: color .3s;
+    }
+    .btn-menu:hover { color: var(--white); }
+    .btn-menu::after { content: '→'; font-size: 16px; }
+
+    .hero-stats {
+      position: absolute; bottom: 48px; right: 64px; z-index: 2;
+      display: flex; gap: 40px;
+      opacity: 0; animation: fadeIn 1s ease forwards 1s;
+    }
+    .stat { text-align: right; }
+    .stat-n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 40px; font-weight: 600;
+      color: var(--gold); line-height: 1; display: block;
+    }
+    .stat-l {
+      font-size: 10px; color: var(--grey);
+      text-transform: uppercase; letter-spacing: 2px; display: block; margin-top: 4px;
+    }
+
+    .scroll-hint {
+      position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+      z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 8px;
+      opacity: 0; animation: fadeIn 1s ease forwards 1.2s;
+    }
+    .scroll-line {
+      width: 1px; height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    .scroll-text { font-size: 10px; color: var(--grey); text-transform: uppercase; letter-spacing: 3px; }
+
+    /* MENU */
+    #menu { padding: 120px 64px; background: var(--dark); }
+
+    .menu-header {
+      display: grid; grid-template-columns: 1fr 1fr;
+      align-items: end; margin-bottom: 80px;
+    }
+
+    .section-label {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+    .label-line { width: 24px; height: 1px; background: var(--gold); }
+    .label-text {
+      font-size: 11px; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 3px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 4vw, 60px);
+      font-weight: 600; color: var(--white);
+      line-height: 1.0;
+    }
+    .section-title em { color: var(--gold); font-style: italic; }
+
+    .menu-intro {
+      font-size: 15px; font-weight: 300; color: var(--grey); line-height: 1.8;
+      max-width: 380px; align-self: end;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .menu-card {
+      background: var(--dark2);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.04);
+      transition: border-color .3s, transform .3s;
+    }
+    .menu-card:hover { border-color: rgba(201,168,76,.2); transform: translateY(-4px); }
+
+    .menu-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: var(--gold); transform: scaleX(0); transition: transform .3s;
+      transform-origin: left;
+    }
+    .menu-card:hover::after { transform: scaleX(1); }
+
+    .menu-img {
+      width: 100%;
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .menu-content {
+      padding: 28px 24px 32px;
+      flex: 1;
+    }
+
+    .menu-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .menu-desc {
+      font-size: 13px;
+      color: var(--grey);
+      line-height: 1.7;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .menu-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      color: var(--gold);
+      border-top: 1px solid rgba(255,255,255,.06);
+      padding-top: 16px;
+    }
+
+    /* RESERVE */
+    #reservar {
+      padding: 120px 64px;
+      background: var(--black);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+
+    .reserve-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(44px, 4vw, 64px);
+      font-weight: 300; line-height: 1.0;
+      color: var(--white); margin-bottom: 20px;
+    }
+    .reserve-title strong { color: var(--gold); font-style: italic; display: block; }
+
+    .reserve-sub {
+      font-size: 15px; color: var(--grey); line-height: 1.8;
+      font-weight: 300; margin-bottom: 40px;
+    }
+
+    .reserve-info { display: flex; flex-direction: column; gap: 16px; }
+
+    .info-item {
+      display: flex; align-items: center; gap: 16px;
+      font-size: 14px; color: var(--grey);
+    }
+    .info-item span:first-child { color: var(--gold); font-size: 18px; }
+
+    .reserve-form { background: var(--dark2); padding: 48px; border: 1px solid rgba(255,255,255,.06); }
+
+    .form-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 600;
+      color: var(--white); margin-bottom: 32px;
+    }
+
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group.full { grid-column: span 2; }
+
+    .form-group label {
+      font-size: 10px; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 2px;
+    }
+
+    .form-group input,
+    .form-group select {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.08);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px; font-weight: 300;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color .3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus { border-color: var(--gold); }
+
+    .btn-submit {
+      width: 100%; background: var(--gold); color: var(--black);
+      font-size: 13px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 2px;
+      padding: 18px; border: none; cursor: none;
+      margin-top: 8px; transition: opacity .3s;
+    }
+    .btn-submit:hover { opacity: .85; }
+
+    /* ABOUT */
+    #sobre {
+      padding: 120px 64px;
+      background: var(--dark);
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 100px; align-items: center;
+    }
+
+    .about-visual {
+      position: relative; height: 500px;
+    }
+
+    .about-img-main {
+      position: absolute; top: 0; left: 0;
+      width: 75%; height: 75%;
+      background-image: url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(201,168,76,.15);
+    }
+
+    .about-img-accent {
+      position: absolute; bottom: 0; right: 0;
+      width: 55%; height: 55%;
+      background-image: url('https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(201,168,76,.1);
+    }
+
+    .about-badge {
+      position: absolute; bottom: 30px; left: -20px;
+      background: var(--gold); color: var(--black);
+      padding: 16px 24px; z-index: 2;
+    }
+    .about-badge-n {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 700; line-height: 1; display: block;
+    }
+    .about-badge-l {
+      font-size: 10px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 2px; display: block;
+    }
+
+    .about-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; font-weight: 300;
+      color: var(--grey); line-height: 1.9;
+      margin-bottom: 24px;
+    }
+
+    .about-text em { color: var(--white); font-style: italic; }
+
+    .about-quote {
+      border-left: 2px solid var(--gold);
+      padding-left: 24px; margin: 32px 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px; font-style: italic;
+      color: var(--white); line-height: 1.6;
+    }
+
+    .about-sig {
+      font-size: 13px; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 2px;
+      margin-top: 8px; display: block;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--dark); padding: 60px 64px 40px;
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px; margin-bottom: 60px;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 600;
+      color: var(--white); margin-bottom: 16px;
+    }
+    .footer-brand em { color: var(--gold); font-style: italic; }
+
+    .footer-desc {
+      font-size: 13px; color: var(--grey);
+      font-weight: 300; line-height: 1.8; max-width: 300px;
+    }
+
+    .footer-col-title {
+      font-size: 11px; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 3px;
+      margin-bottom: 24px;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a {
+      font-size: 13px; color: var(--grey); text-decoration: none;
+      transition: color .3s; font-weight: 300;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 32px; border-top: 1px solid rgba(255,255,255,.05);
+      font-size: 12px; color: var(--grey);
+    }
+
+    .footer-bottom span { color: var(--gold); }
+
+    .gold-div {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      opacity: .2;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 1; transform: scaleY(1); }
+      50% { opacity: .3; transform: scaleY(.6); }
+    }
+
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 20px 24px; }
+      .nav-links { display: none; }
+      #hero { min-height: 100vh; }
+      .hero-content { padding: 0 24px 80px; }
+      .hero-plate { display: none; }
+      .hero-stats { right: 24px; gap: 24px; }
+      #menu { padding: 80px 24px; }
+      .menu-header { grid-template-columns: 1fr; gap: 20px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      #reservar { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+      #sobre { grid-template-columns: 1fr; padding: 80px 24px; gap: 48px; }
+      .about-visual { height: 300px; }
+      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      footer { padding: 40px 24px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .menu-img { height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Sabores <em>da Banda</em></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#sobre">História</a></li>
+    <li><a href="#reservar">Reservas</a></li>
+  </ul>
+  <a href="#reservar" class="nav-cta">Reservar Mesa</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-visual"></div>
+  <div class="bokeh b1"></div>
+  <div class="bokeh b2"></div>
+  <div class="bokeh b3"></div>
+  <div class="hero-plate"></div>
+  <div class="hero-bg"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="eyebrow-line"></div>
+      <span class="eyebrow-text">Restaurante · Luanda</span>
+    </div>
+    <h1 class="hero-title">
+      O Hambúrguer<br>
+      <strong>Mais Suculento.</strong>
+    </h1>
+    <p class="hero-sub">
+      Carne angus grelhada na hora, queijo fundido e molho secreto da casa. Uma experiência que vai fazer voltar sempre.
+    </p>
+    <div class="hero-actions">
+      <a href="#reservar" class="btn-reserve">Reservar Mesa</a>
+      <a href="#menu" class="btn-menu">Ver Menu</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-n">12+</span>
+      <span class="stat-l">Anos</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n">4.9</span>
+      <span class="stat-l">Avaliação</span>
+    </div>
+    <div class="stat">
+      <span class="stat-n">200+</span>
+      <span class="stat-l">Pratos</span>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span class="scroll-text">Scroll</span>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <div>
+      <div class="section-label">
+        <div class="label-line"></div>
+        <span class="label-text">Menu</span>
+      </div>
+      <h2 class="section-title">Sabores que<br><em>Vendem por Si</em></h2>
+    </div>
+    <p class="menu-intro">Directos da brasa para a tua mesa. Ingredientes frescos, preparo artesanal e preços justos.</p>
+  </div>
+
+  <div class="menu-grid">
+    <!-- Hambúrguer da Banda -->
+    <div class="menu-card reveal">
+      <div class="menu-img" style="background-image: url('hamburguer.jpg');"></div>
+      <div class="menu-content">
+        <div class="menu-name">Burger da Banda</div>
+        <p class="menu-desc">Carne angus 180g, queijo cheddar, cebola caramelizada, bacon crocante e molho especial no pão brioche.</p>
+        <div class="menu-price">3.500 Kz</div>
+      </div>
+    </div>
+
+    <!-- Frango Grelhado com Batatas Fritas e Salada (substitui a lagosta) -->
+    <div class="menu-card reveal">
+      <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+      <div class="menu-content">
+        <div class="menu-name">Frango Grelhado</div>
+        <p class="menu-desc">Peito de frango grelhado na brasa, batatas fritas crocantes, salada fresca de alface e tomate, molho da casa.</p>
+        <div class="menu-price">3.200 Kz</div>
+      </div>
+    </div>
+
+    <!-- Prato do Chef -->
+    <div class="menu-card reveal">
+      <div class="menu-img" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');"></div>
+      <div class="menu-content">
+        <div class="menu-name">Prato do Chef</div>
+        <p class="menu-desc">Feito esta manhã. Esgota esta noite.</p>
+        <div class="menu-price">Consulte</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- RESERVAR -->
+<section id="reservar">
+  <div class="reserve-left reveal">
+    <div class="section-label">
+      <div class="label-line"></div>
+      <span class="label-text">Reservas</span>
+    </div>
+    <h2 class="reserve-title">
+      Garanta o Seu<br>
+      <strong>Lugar à Mesa</strong>
+    </h2>
+    <p class="reserve-sub">
+      Evite filas e garanta o melhor lugar. Reserve agora e receba confirmação em menos de 1 hora.
+    </p>
+    <div class="reserve-info">
+      <div class="info-item"><span><i class="far fa-clock"></i></span><span>Ter – Dom: 12h00 – 23h00</span></div>
+      <div class="info-item"><span><i class="fas fa-map-marker-alt"></i></span><span>Talatona, Luanda Sul</span></div>
+      <div class="info-item"><span><i class="fas fa-phone-alt"></i></span><span>+244 923 000 000</span></div>
+      <div class="info-item"><span><i class="far fa-envelope"></i></span><span>reservas@saboresdabanda.ao</span></div>
+    </div>
+  </div>
+
+  <div class="reserve-form reveal">
+    <div class="form-title">Fazer Reserva</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" placeholder="O seu nome">
+      </div>
+      <div class="form-group">
+        <label>Telefone</label>
+        <input type="tel" placeholder="+244 9xx xxx xxx">
+      </div>
+      <div class="form-group">
+        <label>Data</label>
+        <input type="date">
+      </div>
+      <div class="form-group">
+        <label>Hora</label>
+        <select>
+          <option>12:00</option>
+          <option>13:00</option>
+          <option>14:00</option>
+          <option>19:00</option>
+          <option>20:00</option>
+          <option>21:00</option>
+          <option>22:00</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Nº de Pessoas</label>
+        <select>
+          <option>1 pessoa</option>
+          <option>2 pessoas</option>
+          <option>3 – 4 pessoas</option>
+          <option>5 – 6 pessoas</option>
+          <option>7 ou mais</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn-submit">Confirmar Reserva</button>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="about-visual reveal">
+    <div class="about-img-main"></div>
+    <div class="about-img-accent"></div>
+    <div class="about-badge">
+      <span class="about-badge-n">12</span>
+      <span class="about-badge-l">Anos de Sabor</span>
+    </div>
+  </div>
+
+  <div class="about-content reveal">
+    <div class="section-label">
+      <div class="label-line"></div>
+      <span class="label-text">Nossa História</span>
+    </div>
+    <h2 class="section-title" style="margin-bottom:24px;">Receitas de Família<br><em>com Toque de Chef</em></h2>
+    <p class="about-text">
+      Nascemos no bairro da Banda, com uma churrasqueira improvisada e o sonho de servir o melhor hambúrguer da cidade. Hoje, somos ponto de encontro para quem valoriza sabor, qualidade e um ambiente acolhedor.
+    </p>
+    <blockquote class="about-quote">
+      "A minha avó sempre dizia: comida boa é comida feita com pressa? Não. Feita com calma e com amor."
+      <span class="about-sig">— Marco Banda, Fundador</span>
+    </blockquote>
+    <a href="#reservar" class="btn-reserve" style="display:inline-block;margin-top:16px;">Quero Provar</a>
+  </div>
+</section>
+
+<div class="gold-div"></div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Sabores <em>da Banda</em></div>
+      <p class="footer-desc">O sabor da nossa terra, servido com paixão. Venha conhecer o verdadeiro hambúrguer angolano.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Navegação</div>
+      <ul class="footer-links">
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#sobre">História</a></li>
+        <li><a href="#reservar">Reservas</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contacto</div>
+      <ul class="footer-links">
+        <li><a href="#">+244 923 000 000</a></li>
+        <li><a href="#">Talatona, Luanda Sul</a></li>
+        <li><a href="#">Ter – Dom: 12h – 23h</a></li>
+        <li><a href="#">@saboresdabanda</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 <span>Sabores da Banda</span>. Todos os direitos reservados.</span>
+    <span>Landing page por <span>Délcio António</span></span>
+  </div>
+</footer>
+
+<script>
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('ring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; cursor.style.left=mx+'px'; cursor.style.top=my+'px'; });
+  (function loop(){ rx+=(mx-rx)*.12; ry+=(my-ry)*.12; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(loop); })();
+  document.querySelectorAll('a,button').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ cursor.style.width='5px'; cursor.style.height='5px'; ring.style.width='44px'; ring.style.height='44px'; });
+    el.addEventListener('mouseleave',()=>{ cursor.style.width='8px'; cursor.style.height='8px'; ring.style.width='32px'; ring.style.height='32px'; });
+  });
+  const obs = new IntersectionObserver(entries=>{ entries.forEach((e,i)=>{ if(e.isIntersecting) setTimeout(()=>e.target.classList.add('visible'),i*100); }); },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
